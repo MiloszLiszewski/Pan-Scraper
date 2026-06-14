@@ -1,0 +1,40 @@
+﻿
+services:
+
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  engine:
+    build: .
+    restart: unless-stopped
+    command: python engine_service.py
+    depends_on:
+      - mongodb
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+      - PYTHONIOENCODING=utf-8
+      - LANG=C.UTF-8
+      - LC_ALL=C.UTF-8
+
+  web:
+    build: .
+    restart: unless-stopped
+    command: python app.py
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+      - engine
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+      - PYTHONIOENCODING=utf-8
+      - LANG=C.UTF-8
+      - LC_ALL=C.UTF-8
+
+volumes:
+  mongo_data:

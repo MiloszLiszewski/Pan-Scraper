@@ -1,0 +1,65 @@
+﻿{% extends "base.html" %}
+
+{% block title %}
+Wyszukiwarka
+{% endblock %}
+
+{% block content %}
+
+<h2>Wyszukiwarka</h2>
+
+<form>
+    <div class="input-group mb-4">
+        <input
+            class="form-control"
+            name="q"
+            value="{{ phrase }}"
+            placeholder="Szukaj po nazwie, URL, e-mailu, telefonie, adresie lub obrazie">
+
+        <button class="btn btn-success">Szukaj</button>
+    </div>
+</form>
+
+{% if data %}
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Nazwa</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>Adres</th>
+            <th>Obrazy</th>
+            <th>URL</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in data %}
+        <tr>
+            <td>{{ item.site_name }}</td>
+            <td>{{ item.emails|join(", ") }}</td>
+            <td>{{ item.phones|join(", ") }}</td>
+            <td>{{ item.addresses|join("<br>")|safe }}</td>
+            <td>
+                {% set images = item.images if item.images is defined and item.images else ([item.image] if item.image else []) %}
+                {% for image in images %}
+                    <a href="{{ image }}" target="_blank">Obraz {{ loop.index }}</a><br>
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{{ item.url }}" target="_blank">{{ item.url }}</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% elif phrase %}
+
+<div class="alert alert-warning">
+    Brak wyników dla: {{ phrase }}
+</div>
+
+{% endif %}
+
+{% endblock %}

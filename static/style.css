@@ -1,0 +1,45 @@
+body{
+
+    min-height:100vh;
+
+}
+
+.card{
+
+    border:none;
+
+    border-radius:12px;
+
+}
+
+.navbar-brand{
+
+    font-weight:bold;
+
+    font-size:1.4rem;
+
+}
+
+footer{
+
+    margin-top:80px;
+
+}
+
+table{
+
+    background:white;
+
+}
+
+h1,h2,h3{
+
+    font-weight:600;
+
+}
+
+textarea{
+
+    resize:vertical;
+
+}

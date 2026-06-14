@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}
+Statystyki
+{% endblock %}
+
+{% block content %}
+
+<h2>
+
+Statystyki
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h5>Strony</h5>
+
+<h1>{{ stats.sites }}</h1>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h5>E-maile</h5>
+
+<h1>{{ stats.emails }}</h1>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h5>Telefony</h5>
+
+<h1>{{ stats.phones }}</h1>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h5>Adresy</h5>
+
+<h1>{{ stats.addresses }}</h1>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+.venv/
+**pycache**/
+*.pyc
+
+.env
+
+mongo_data/
+
+.vscode/
+.idea/
+
+*.log
+
+*.db

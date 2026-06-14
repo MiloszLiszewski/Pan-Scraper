@@ -1,0 +1,43 @@
+﻿{% extends "base.html" %}
+
+{% block title %}
+Historia
+{% endblock %}
+
+{% block content %}
+
+<h2>Historia skanowania</h2>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Nazwa</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>Adres</th>
+            <th>Obrazy</th>
+            <th>URL</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in data %}
+        <tr>
+            <td>{{ item.site_name }}</td>
+            <td>{{ item.emails|join(", ") }}</td>
+            <td>{{ item.phones|join(", ") }}</td>
+            <td>{{ item.addresses|join("<br>")|safe }}</td>
+            <td>
+                {% set images = item.images if item.images is defined and item.images else ([item.image] if item.image else []) %}
+                {% for image in images %}
+                    <a href="{{ image }}" target="_blank">Obraz {{ loop.index }}</a><br>
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{{ item.url }}" target="_blank">{{ item.url }}</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

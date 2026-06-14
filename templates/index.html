@@ -1,0 +1,70 @@
+﻿{% extends "base.html" %}
+
+{% block title %}
+Panel główny
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Panel główny</h2>
+
+<div class="card shadow">
+    <div class="card-body">
+        <form method="POST">
+            <label class="form-label">Adresy URL</label>
+            <textarea
+                class="form-control"
+                rows="10"
+                name="urls"
+                placeholder="https://example.com"></textarea>
+
+            <br>
+
+            <label>Liczba procesów</label>
+            <input
+                type="number"
+                class="form-control"
+                name="processes"
+                value="{{ cpu_count }}">
+
+            <br>
+
+            <button class="btn btn-primary">Uruchom scraper</button>
+            <a class="btn btn-outline-secondary ms-2" href="/jobs">Kolejka zadań</a>
+        </form>
+    </div>
+</div>
+
+{% if message %}
+<div class="alert alert-info mt-4">
+    {{ message }}
+</div>
+{% endif %}
+
+{% if result %}
+<div class="card shadow mt-4">
+    <div class="card-body">
+        <h4>Wynik</h4>
+        <table class="table">
+            <tr>
+                <td>Strony</td>
+                <td>{{ result.total_count }}</td>
+            </tr>
+            <tr>
+                <td>Błędy</td>
+                <td>{{ result.total_errors }}</td>
+            </tr>
+            <tr>
+                <td>Czas</td>
+                <td>{{ result.request_time }} s</td>
+            </tr>
+            <tr>
+                <td>Silnik</td>
+                <td>{{ result.engine }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
